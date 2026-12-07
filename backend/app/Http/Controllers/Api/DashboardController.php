@@ -46,4 +46,24 @@ class DashboardController extends Controller
             ],
         ]);
     }
+
+    public function publicSummary(): JsonResponse
+    {
+        $today = now('Asia/Manila')->toDateString();
+
+        return response()->json([
+            'data' => [
+                'visits_today' => Transaction::query()
+                    ->whereNotNull('tourist_id')
+                    ->where('is_archived', false)
+                    ->whereDate('date_borrowed_or_visited', $today)
+                    ->count(),
+
+                'active_borrowings' => Item::query()
+                    ->where('is_archived', false)
+                    ->where('availability_status', 'Not Available')
+                    ->count(),
+            ],
+        ]);
+    }
 }
