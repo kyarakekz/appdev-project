@@ -7,6 +7,7 @@ use App\Models\Item;
 use App\Models\Transaction;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class ItemController extends Controller
@@ -28,9 +29,22 @@ class ItemController extends Controller
         $validated = $request->validate([
             'item_name' => ['required', 'string', 'max:255', 'unique:items,item_name'],
             'category' => ['required', Rule::in(['Equipment', 'Facility'])],
+            'description' => ['nullable', 'string', 'max:5000'],
+            'image' => ['nullable', 'image', 'max:5120'],
             'condition_before' => ['nullable', 'string', 'max:255'],
             'condition_after' => ['nullable', 'string', 'max:255'],
+            'availability_status' => [
+                'sometimes',
+                'required',
+                Rule::in(['Available', 'Not Available']),
+            ],
         ]);
+
+        unset($validated['image']);
+
+        if ($request->hasFile('image')) {
+            $validated['image_path'] = $request->file('image')->store('items', 'public');
+        }
 
         $item = Item::create($validated);
 
@@ -86,11 +100,36 @@ class ItemController extends Controller
                 'required',
                 Rule::in(['Equipment', 'Facility']),
             ],
+            'description' => ['sometimes', 'nullable', 'string', 'max:5000'],
+            'image' => ['sometimes', 'nullable', 'image', 'max:5120'],
+            'remove_image' => ['sometimes', 'boolean'],
             'condition_before' => ['sometimes', 'nullable', 'string', 'max:255'],
             'condition_after' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'availability_status' => [
+                'sometimes',
+                'required',
+                Rule::in(['Available', 'Not Available']),
+            ],
         ]);
 
+        unset($validated['image'], $validated['remove_image']);
+
+        $oldImagePath = $item->image_path;
+
+        if ($request->hasFile('image')) {
+            $validated['image_path'] = $request->file('image')->store('items', 'public');
+        } elseif ($request->boolean('remove_image')) {
+            $validated['image_path'] = null;
+        }
+
         $item->update($validated);
+
+        if (
+            $oldImagePath &&
+            ($request->hasFile('image') || $request->boolean('remove_image'))
+        ) {
+            Storage::disk('public')->delete($oldImagePath);
+        }
 
         return response()->json([
             'message' => 'Item updated successfully.',

@@ -1,0 +1,209 @@
+.attractions-page {
+  padding: 24px 3% 32px;
+}
+
+.attractions-heading {
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.attractions-heading > p,
+.dialog-location {
+  margin: 0 0 8px;
+  color: #176d68;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.attractions-heading h1 {
+  margin: 0 0 8px;
+  color: #092f3b;
+  font-size: clamp(24px, 4vw, 32px);
+}
+
+.attractions-heading span {
+  color: #64767b;
+  font-size: 14px;
+}
+
+.attractions-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 0 14px;
+  border: 1px solid #cfd6cd;
+  border-radius: 9px;
+  background: #fffefa;
+  color: #60727a;
+}
+
+.attractions-search input {
+  width: 100%;
+  min-height: 42px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #092f3b;
+  font: inherit;
+}
+
+.attractions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.attraction-card {
+  padding: 10px;
+  border: 1px solid #ddd8c7;
+  border-radius: 13px;
+  background: #fffefa;
+  box-shadow: 0 3px 9px #20352b10;
+}
+
+.attraction-photo {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #a9d8df 0 46%, #82a782 46% 68%, #52785a 68%);
+  color: #fff;
+  cursor: pointer;
+}
+
+.attraction-photo span {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #173b2dcc;
+  font-size: 11px;
+}
+
+.attraction-card h2 {
+  margin: 10px 2px 4px;
+  color: #092f3b;
+  font-size: 15px;
+}
+
+.attraction-card > p {
+  margin: 0 2px 10px;
+  color: #64767b;
+  font-size: 11px;
+}
+
+.details-button {
+  width: 100%;
+  min-height: 32px;
+  border: 0;
+  border-radius: 7px;
+  background: #176d68;
+  color: white;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.details-button:hover {
+  background: #105c59;
+}
+
+.no-attractions {
+  padding: 24px;
+  color: #64767b;
+  text-align: center;
+}
+
+.attraction-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #10231dcc;
+}
+
+.attraction-dialog {
+  position: relative;
+  width: min(600px, 100%);
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fffefa;
+}
+
+.dialog-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: #092f3b;
+  cursor: pointer;
+  font-size: 24px;
+}
+
+.dialog-photo {
+  height: 220px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #a9d8df 0 46%, #82a782 46% 68%, #52785a 68%);
+  color: white;
+}
+
+.dialog-content {
+  padding: 22px;
+}
+
+.dialog-content h2 {
+  margin: 0 0 12px;
+  color: #092f3b;
+  font-size: 24px;
+}
+
+.dialog-content > p:not(.dialog-location) {
+  color: #64767b;
+  line-height: 1.5;
+}
+
+.dialog-content > a {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 10px 14px;
+  border-radius: 7px;
+  background: #176d68;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dialog-content .contact-placeholder {
+  margin-bottom: 0;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .attractions-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .attractions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .attractions-grid {
+    grid-template-columns: 1fr;
+  }
+}

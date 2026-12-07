@@ -1,0 +1,345 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const publicLinks = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Contacts", href: "/#contacts" },
+];
+
+const adminLinks = [
+  { label: "Overview", href: "/admin" },
+  { label: "Inventory", href: "/admin/items" },
+  { label: "Attractions", href: "/admin/attractions" },
+  { label: "Borrowing requests", href: "/admin/borrowing" },
+  { label: "Announcements", href: "/admin/announcements" },
+  { label: "Records & reports", href: "/admin/reports" },
+];
+
+function isLinkActive(pathname, href) {
+  if (href === "/admin") return pathname === "/admin";
+  if (href.startsWith("/#")) return false;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export default function SiteLayout({ children }) {
+  const pathname = usePathname() || "/";
+  const isAdminPage = pathname.startsWith("/admin");
+
+  return (
+    <div className="portal">
+      <a className="skipLink" href="#main-content">
+        Skip to content
+      </a>
+
+      <header className="siteHeader">
+        <div className="topbar">
+          <Link
+            className="brand"
+            href={isAdminPage ? "/admin" : "/"}
+            aria-label={isAdminPage ? "MTCAO admin dashboard" : "MTCAO home"}
+          >
+            <img
+              className="brandLogo"
+              src="/mtcao-logo.jpg"
+              alt="Bulan MTCAO logo"
+            />
+            <span className="brandCopy">
+              <strong>MTCAO</strong>
+              <small>BULAN TOURISM PORTAL</small>
+            </span>
+          </Link>
+
+          {isAdminPage ? (
+            <div className="headerActions">
+              <span className="staffLabel">STAFF PORTAL</span>
+              <Link className="publicButton" href="/">
+                View public portal <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+          ) : (
+            <nav className="mainNav" aria-label="Main navigation">
+              {publicLinks.map((link) => (
+                <Link href={link.href} key={link.href}>
+                  {link.label}
+                </Link>
+              ))}
+              <Link className="signInButton" href="/login">
+                Sign in
+              </Link>
+            </nav>
+          )}
+        </div>
+
+        {isAdminPage && (
+          <nav className="adminNav" aria-label="Admin navigation">
+            {adminLinks.map((link) => (
+              <Link
+                className={
+                  isLinkActive(pathname, link.href) ? "adminNavActive" : ""
+                }
+                href={link.href}
+                key={link.href}
+                aria-current={
+                  isLinkActive(pathname, link.href) ? "page" : undefined
+                }
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        )}
+      </header>
+
+      <main className="siteMain" id="main-content">
+        {children}
+      </main>
+
+      <footer className="siteFooter">
+        MUNICIPAL TOURISM, CULTURE &amp; ARTS OFFICE · BULAN, SORSOGON
+      </footer>
+
+      <style jsx global>{`
+        * {
+          box-sizing: border-box;
+        }
+
+        .portal {
+          width: min(100% - 32px, 1280px);
+          min-height: calc(100vh - 24px);
+          margin: 12px auto;
+          overflow: hidden;
+          border-radius: 28px;
+          background: #faf7e9;
+          box-shadow: 0 18px 55px rgb(41 53 43 / 10%);
+          color: #12343a;
+        }
+
+        .skipLink {
+          position: absolute;
+          z-index: 100;
+          top: 10px;
+          left: 10px;
+          padding: 10px 14px;
+          transform: translateY(-160%);
+          border-radius: 8px;
+          background: #fffefa;
+          color: #075d58;
+        }
+
+        .skipLink:focus {
+          transform: translateY(0);
+        }
+
+        .siteHeader {
+          background: #fffefa;
+        }
+
+        .topbar {
+          display: flex;
+          min-height: 100px;
+          align-items: center;
+          justify-content: space-between;
+          gap: 28px;
+          padding: 18px 34px;
+        }
+
+        .brand {
+          display: inline-flex;
+          min-width: 255px;
+          align-items: center;
+          gap: 14px;
+          color: inherit;
+          text-decoration: none;
+        }
+
+        .brandLogo {
+          width: 58px;
+          height: 58px;
+          flex: 0 0 auto;
+          border-radius: 50%;
+          object-fit: cover;
+        }
+
+        .brandCopy {
+          display: grid;
+          gap: 4px;
+        }
+
+        .brandCopy strong {
+          color: #0d3439;
+          font-size: 1.35rem;
+          line-height: 1.1;
+        }
+
+        .brandCopy small {
+          color: #647a7e;
+          font-size: 0.7rem;
+          letter-spacing: 0.16em;
+          white-space: nowrap;
+        }
+
+        .mainNav,
+        .headerActions {
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          gap: clamp(12px, 2vw, 26px);
+        }
+
+        .mainNav a,
+        .adminNav a {
+          color: #102f35;
+          font-size: 0.93rem;
+          font-weight: 700;
+          text-decoration: none;
+        }
+
+        .mainNav a:hover,
+        .adminNav a:hover {
+          color: #e66f36;
+        }
+
+        .mainNav .signInButton {
+          display: inline-flex;
+          min-width: 104px;
+          min-height: 48px;
+          align-items: center;
+          justify-content: center;
+          padding: 0 20px;
+          border-radius: 14px;
+          background: #075d58;
+          color: white;
+          text-transform: uppercase;
+          transition: background 160ms ease;
+        }
+
+        .mainNav .signInButton:hover {
+          background: #064b48;
+          color: white;
+        }
+
+        .staffLabel {
+          color: #17736d;
+          font-size: 0.75rem;
+          font-weight: 800;
+          letter-spacing: 0.16em;
+        }
+
+        .publicButton {
+          display: inline-flex;
+          min-height: 48px;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          padding: 0 18px;
+          border: 1px solid #ded8c6;
+          border-radius: 14px;
+          background: #fffefa;
+          color: #0d625d;
+          font-weight: 700;
+          text-decoration: none;
+        }
+
+        .publicButton:hover {
+          background: #f2f7f2;
+        }
+
+        .adminNav {
+          display: flex;
+          min-height: 64px;
+          align-items: center;
+          gap: 8px;
+          overflow-x: auto;
+          padding: 10px 28px;
+          border-top: 1px solid #eee8d8;
+          background: #fffefa;
+          scrollbar-width: thin;
+        }
+
+        .adminNav a {
+          display: inline-flex;
+          min-height: 44px;
+          flex: 0 0 auto;
+          align-items: center;
+          justify-content: center;
+          padding: 0 17px;
+          border-radius: 13px;
+          color: #476267;
+          white-space: nowrap;
+        }
+
+        .adminNav a.adminNavActive {
+          background: #e8f2ee;
+          color: #075d58;
+        }
+
+        .siteMain {
+          min-height: 460px;
+          padding: 0 0 24px;
+        }
+
+        .siteFooter {
+          padding: 22px 16px 26px;
+          color: #718386;
+          font-size: 0.75rem;
+          letter-spacing: 0.07em;
+          text-align: center;
+        }
+
+        @media (max-width: 900px) {
+          .topbar {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 18px;
+            padding: 22px 24px;
+          }
+
+          .mainNav,
+          .headerActions {
+            width: 100%;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+          }
+
+          .adminNav {
+            padding-inline: 18px;
+          }
+        }
+
+        @media (max-width: 560px) {
+          .portal {
+            width: min(100% - 14px, 1280px);
+            margin: 7px auto;
+            border-radius: 20px;
+          }
+
+          .brand {
+            min-width: 0;
+          }
+
+          .brandLogo {
+            width: 50px;
+            height: 50px;
+          }
+
+          .mainNav {
+            gap: 14px;
+          }
+
+          .mainNav a {
+            font-size: 0.86rem;
+          }
+
+          .headerActions {
+            align-items: flex-start;
+            flex-direction: column;
+          }
+        }
+      `}</style>
+    </div>
+  );
+}

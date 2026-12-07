@@ -1,0 +1,151 @@
+.registration-page {
+  width: 100%;
+  color: #12343a;
+}
+
+.registration-heading {
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.registration-heading > p {
+  margin: 0 0 8px;
+  color: #176d68;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.registration-heading h1 {
+  margin: 0 0 8px;
+  color: #092f3b;
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  font-size: clamp(24px, 3vw, 34px);
+}
+
+.registration-heading > span {
+  color: #65777a;
+  font-size: 13px;
+}
+
+.registration-form {
+  padding: 22px;
+  border: 1px solid #ded9c9;
+  border-radius: 15px;
+  background: #fffefa;
+}
+
+.registration-form h2 {
+  margin: 0 0 18px;
+  color: #092f3b;
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  text-transform: uppercase;
+}
+
+.registration-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.registration-fields label {
+  display: grid;
+  gap: 6px;
+  color: #12343a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.registration-fields input,
+.registration-fields select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #cfd6ce;
+  border-radius: 8px;
+  background: #fff;
+  color: #12343a;
+  font: inherit;
+  font-size: 12px;
+}
+
+.registration-fields input:focus,
+.registration-fields select:focus {
+  outline: 2px solid #176d6840;
+  border-color: #176d68;
+}
+
+.registration-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.registration-actions button {
+  min-height: 42px;
+  padding: 0 17px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.registration-clear {
+  border: 1px solid #b8c8c2;
+  background: #fffefa;
+  color: #176d68;
+}
+
+.registration-submit {
+  border: 0;
+  background: #e66f35;
+  color: #fff;
+}
+
+.registration-submit:hover:not(:disabled) {
+  background: #cf5c27;
+}
+
+.registration-submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.registration-error,
+.registration-success {
+  margin-top: 16px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.registration-error {
+  background: #fce9e5;
+  color: #9d3124;
+}
+
+.registration-success {
+  background: #e8f4e9;
+  color: #236236;
+}
+
+@media (max-width: 600px) {
+  .registration-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .registration-form {
+    padding: 17px;
+  }
+
+  .registration-actions {
+    flex-direction: column-reverse;
+  }
+
+  .registration-actions button {
+    width: 100%;
+  }
+}

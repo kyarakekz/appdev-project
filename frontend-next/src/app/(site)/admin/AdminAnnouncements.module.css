@@ -1,0 +1,294 @@
+.page {
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  padding: 34px 0 56px;
+  color: #12343a;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.eyebrow,
+.panelEyebrow {
+  margin: 0;
+  color: #14736d;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+.title {
+  margin: 8px 0 0;
+  color: #102f36;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.12;
+}
+
+.subtitle {
+  margin: 12px 0 0;
+  color: #60777b;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.backButton,
+.secondaryButton {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d9d6c8;
+  border-radius: 12px;
+  background: #fffefa;
+  color: #145c59;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.backButton {
+  padding: 0 18px;
+  white-space: nowrap;
+}
+
+.backButton:hover,
+.secondaryButton:hover {
+  background: #f4f0df;
+  transform: translateY(-1px);
+}
+
+.panel {
+  margin-top: 22px;
+  padding: clamp(22px, 4vw, 34px);
+  border: 1px solid #e0dccb;
+  border-radius: 22px;
+  background: #fffefa;
+  box-shadow: 0 10px 28px rgba(35, 51, 43, 0.06);
+}
+
+.panelHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e9e3d2;
+}
+
+.panelHeading h2 {
+  margin: 7px 0 0;
+  color: #12343a;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.form {
+  display: grid;
+  gap: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  color: #173a40;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border: 1px solid #cfd9d5;
+  border-radius: 12px;
+  background: #fff;
+  color: #18363b;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.input {
+  min-height: 50px;
+  padding: 0 15px;
+}
+
+.textarea {
+  min-height: 145px;
+  padding: 13px 15px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: #19766f;
+  box-shadow: 0 0 0 3px rgba(25, 118, 111, 0.14);
+}
+
+.helper {
+  margin: -6px 0 0;
+  color: #687c7f;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.error,
+.success {
+  margin: 0;
+  padding: 13px 15px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.error {
+  background: #fff0ee;
+  color: #a92b20;
+}
+
+.success {
+  background: #eaf5ef;
+  color: #216641;
+}
+
+.actions,
+.postActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.primaryButton {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #126b65;
+  color: #fff;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: #0c5752;
+  transform: translateY(-1px);
+}
+
+.primaryButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.secondaryButton {
+  padding: 0 15px;
+  font-size: 14px;
+}
+
+.postCount {
+  flex: none;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: #f4f0df;
+  color: #567075;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.emptyState {
+  margin: 0;
+  padding: 18px;
+  border-radius: 14px;
+  background: #f8f5e9;
+  color: #63777a;
+  line-height: 1.6;
+}
+
+.postList {
+  display: grid;
+  gap: 14px;
+}
+
+.post {
+  padding: 20px;
+  border: 1px solid #e4dfcf;
+  border-radius: 16px;
+  background: #fffefa;
+}
+
+.postTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.postTop h3 {
+  margin: 0;
+  color: #12343a;
+  font-size: 19px;
+}
+
+.postDate {
+  margin: 7px 0 0;
+  color: #748487;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.publishedBadge,
+.archivedBadge {
+  flex: none;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.publishedBadge {
+  background: #e6f2e9;
+  color: #286a45;
+}
+
+.archivedBadge {
+  background: #efeee8;
+  color: #64675f;
+}
+
+.postBody {
+  margin: 16px 0;
+  color: #465f63;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-top: 22px;
+  }
+
+  .pageHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .panel {
+    border-radius: 17px;
+  }
+
+  .postTop {
+    flex-direction: column;
+  }
+}
