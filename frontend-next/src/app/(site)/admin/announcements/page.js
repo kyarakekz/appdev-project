@@ -85,10 +85,9 @@ export default function AdminAnnouncementsPage() {
     setForm({
       title: item.title || "",
       message: item.message || item.body || "",
-      expires_at: String(item.expires_at || item.expiration_date || "").slice(
-        0,
-        10
-      ),
+      expires_at: String(
+        item.expires_on || item.expires_at || item.expiration_date || ""
+      ).slice(0, 10),
     });
     setError("");
     setNotice("");
@@ -119,7 +118,11 @@ export default function AdminAnnouncementsPage() {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          title: form.title.trim(),
+          body: form.message.trim(),
+          expires_on: form.expires_at,
+        }),
       });
 
       const result = await response.json().catch(() => ({}));
