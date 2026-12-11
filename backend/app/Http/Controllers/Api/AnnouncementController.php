@@ -44,6 +44,20 @@ class AnnouncementController extends Controller
         return response()->json(['data' => $announcements]);
     }
 
+    public function archived(): JsonResponse
+    {
+        $this->archiveExpired();
+
+        $announcements = Announcement::query()
+            ->with('author:id,name')
+            ->where('is_archived', true)
+            ->orderByDesc('archived_at')
+            ->orderByDesc('published_at')
+            ->get();
+
+        return response()->json(['data' => $announcements]);
+    }
+
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([

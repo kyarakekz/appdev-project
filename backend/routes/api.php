@@ -57,6 +57,7 @@ Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
     Route::patch('/users/{user}/role', [UserManagementController::class, 'updateRole']);
 
     Route::get('/admin/announcements', [AnnouncementController::class, 'manage']);
+    Route::get('/admin/announcements/archived', [AnnouncementController::class, 'archived']);
     Route::post('/admin/announcements', [AnnouncementController::class, 'store']);
     Route::patch(
         '/admin/announcements/{announcement}',
