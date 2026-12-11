@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const destinations = [
   {
@@ -89,10 +89,45 @@ const destinations = [
   },
 ];
 
-function photoUrl(filename) {
-  return `/destinations/${encodeURIComponent(filename)}`;
+const API_URL_VALUE = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
+const API_URL = API_URL_VALUE.endsWith("/")
+  ? API_URL_VALUE.slice(0, -1)
+  : API_URL_VALUE;
+const API_ORIGIN = API_URL.endsWith("/api") ? API_URL.slice(0, -4) : API_URL;
+
+function getRows(result) {
+  if (Array.isArray(result?.data)) return result.data;
+  if (Array.isArray(result?.data?.data)) return result.data.data;
+  return [];
 }
 
+function normalizeName(name) {
+  return String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function uploadedPhotoUrl(spot) {
+  if (spot.image_url) return spot.image_url;
+
+  const image = spot.image_path || spot.image || "";
+  if (!image) return "";
+  if (image.startsWith("http://") || image.startsWith("https://")) return image;
+  if (image.startsWith("/storage/")) return API_ORIGIN + image;
+  if (image.startsWith("storage/")) return API_ORIGIN + "/" + image;
+  if (image.startsWith("/")) return image;
+
+  return API_ORIGIN + "/storage/" + image;
+}
+function photoUrl(filename) {
+  if (!filename) return "";
+  if (
+    filename.startsWith("http://") ||
+    filename.startsWith("https://") ||
+    filename.startsWith("/")
+  ) {
+    return filename;
+  }
+  return "/destinations/" + encodeURIComponent(filename);
+}
 function mapUrl(name) {
   const query = encodeURIComponent(`${name}, Bulan, Sorsogon`);
   return `https://www.google.com/maps/search/?api=1&query=${query}`;
@@ -101,8 +136,64 @@ function mapUrl(name) {
 export default function Attractions() {
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState(null);
+  const [publicDestinations, setPublicDestinations] = useState(destinations);
 
-  const filteredDestinations = destinations.filter((place) =>
+  useEffect(() => {
+    let active = true;
+
+    async function loadPublicDestinations() {
+      try {
+        const response = await fetch(API_URL + "/tourist-spots", {
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+        });
+
+        if (!response.ok) return;
+
+        const result = await response.json();
+        const spots = getRows(result);
+        if (!active || spots.length === 0) return;
+
+        const staticByName = new Map(
+          destinations.map((place) => [normalizeName(place.name), place])
+        );
+        const aliases = {
+          barbo: "barbooceanview",
+          boulevard: "bitonboulevard",
+        };
+
+        setPublicDestinations(
+          spots.map((spot) => {
+            const name =
+              spot.spot_name || spot.name || spot.title || "Unnamed attraction";
+            const normalized = normalizeName(name);
+            const fallback =
+              staticByName.get(normalized) ||
+              staticByName.get(aliases[normalized]) ||
+              destinations.find((place) =>
+                normalizeName(place.name).includes(normalized)
+              );
+
+            return {
+              name,
+              image: uploadedPhotoUrl(spot) || (fallback && fallback.image) || "",
+              description:
+                spot.description || (fallback && fallback.description) || "",
+            };
+          })
+        );
+      } catch {
+        // Keep the bundled destination list if the API is unavailable.
+      }
+    }
+
+    loadPublicDestinations();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const filteredDestinations = publicDestinations.filter((place) =>
     place.name.toLowerCase().includes(search.toLowerCase())
   );
 
