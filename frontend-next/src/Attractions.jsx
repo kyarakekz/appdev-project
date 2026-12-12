@@ -154,34 +154,57 @@ export default function Attractions() {
         const spots = getRows(result);
         if (!active || spots.length === 0) return;
 
-        const staticByName = new Map(
-          destinations.map((place) => [normalizeName(place.name), place])
-        );
         const aliases = {
           barbo: "barbooceanview",
+          barbooceanview: "barbo",
           boulevard: "bitonboulevard",
+          bitonboulevard: "boulevard",
         };
-
-        setPublicDestinations(
+        const canonicalName = (name) => {
+          const normalized = normalizeName(name);
+          return aliases[normalized] || normalized;
+        };
+        const spotByName = new Map(
           spots.map((spot) => {
             const name =
               spot.spot_name || spot.name || spot.title || "Unnamed attraction";
-            const normalized = normalizeName(name);
-            const fallback =
-              staticByName.get(normalized) ||
-              staticByName.get(aliases[normalized]) ||
-              destinations.find((place) =>
-                normalizeName(place.name).includes(normalized)
-              );
-
-            return {
-              name,
-              image: uploadedPhotoUrl(spot) || (fallback && fallback.image) || "",
-              description:
-                spot.description || (fallback && fallback.description) || "",
-            };
+            return [canonicalName(name), spot];
           })
         );
+
+        const mergedDestinations = destinations.map((place) => {
+          const spot = spotByName.get(canonicalName(place.name));
+          if (!spot) return place;
+
+          return {
+            ...place,
+            image: uploadedPhotoUrl(spot) || place.image,
+            description: spot.description || place.description,
+          };
+        });
+
+        const builtInNames = new Set(
+          destinations.map((place) => canonicalName(place.name))
+        );
+        const adminAddedDestinations = spots
+          .filter((spot) => {
+            const name =
+              spot.spot_name || spot.name || spot.title || "Unnamed attraction";
+            return !builtInNames.has(canonicalName(name));
+          })
+          .map((spot) => ({
+            name:
+              spot.spot_name || spot.name || spot.title || "Unnamed attraction",
+            image: uploadedPhotoUrl(spot),
+            description: spot.description || "",
+          }));
+
+        if (active) {
+          setPublicDestinations([
+            ...mergedDestinations,
+            ...adminAddedDestinations,
+          ]);
+        }
       } catch {
         // Keep the bundled destination list if the API is unavailable.
       }
