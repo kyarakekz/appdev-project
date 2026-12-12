@@ -47,6 +47,8 @@ export default function SiteLayout({ children }) {
               <Link className="brand" href="/admin" aria-label="MTCAO admin home">
                 <img
                   className="brandLogo"
+                  width={48}
+                  height={48}
                   src="/mtcao-logo.jpg"
                   alt="Bulan MTCAO logo"
                 />
@@ -86,6 +88,8 @@ export default function SiteLayout({ children }) {
             <Link className="brand" href="/" aria-label="MTCAO home">
               <img
                 className="brandLogo"
+                  width={48}
+                  height={48}
                 src="/mtcao-logo.jpg"
                 alt="Bulan MTCAO logo"
               />
